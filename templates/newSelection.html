@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Selections</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        header {
+    background-color: black;
+    display: flex;
+    flex: 1;
+    height: 50px;
+    margin-bottom: 15px;
+    background-image: url(/images/bg.png);
+}
+
+h1 {
+    text-align: center;
+    font-size: 3rem;
+    color: rebeccapurple;
+    background-color: white;
+    box-shadow:4px 4px 6px rgb(200, 165, 236);
+    border: 3px #7d3ebc solid;
+    border-radius: 5px;
+}
+
+.dm-serif-text-regular-italic {
+    font-family: "DM Serif Text", serif;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+.dm-serif-text-regular {
+    font-family: "DM Serif Text", serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+.buttons-column {
+    display: flex;
+    width: 39%;
+    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.n-button {
+    height: 58px;
+    color:  #7337af;
+    background-color: white;
+    border: 3px rebeccapurple solid;
+    border-radius: 5px;
+    font-size: 20px;
+    padding: 10px;
+    text-align: left;
+    box-shadow:4px 4px 6px rebeccapurple;
+    font-family: 'Times New Roman', Times, serif;
+    cursor: pointer;
+}
+
+.selection-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+
+
+
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let storedColumns = JSON.parse(localStorage.getItem("csvData")) || [];
+            let xSelects = document.querySelectorAll(".x-axis");
+            let ySelects = document.querySelectorAll(".y-axis");
+            
+            function populateDropdown(selectElement) {
+                selectElement.innerHTML = "";
+                storedColumns.forEach(column => {
+                    let option = document.createElement("option");
+                    option.value = column;
+                    option.textContent = column;
+                    selectElement.appendChild(option);
+                });
+            }
+            
+            xSelects.forEach(select => populateDropdown(select));
+            ySelects.forEach(select => populateDropdown(select));
+            
+            document.querySelectorAll(".n-button").forEach(button => {
+                button.addEventListener("click", function () {
+                    let parent = this.parentElement;
+                    let xAxis = parent.querySelector(".x-axis").value;
+                    let yAxis = parent.querySelector(".y-axis") ? parent.querySelector(".y-axis").value : null;
+                    let plotType = this.textContent.trim();
+                    
+                    let requestData = { x: xAxis, y: yAxis, plot: plotType };
+                    
+                    fetch("/plot", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(requestData)
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.image_url) {
+                            window.open(data.image_url, "_blank");
+                        } else {
+                            alert("Error generating plot.");
+                        }
+                    })
+                    .catch(error => console.error("Error:", error));
+                });
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1>Regressions</h1>
+    <div class="buttons-column">
+        <div class="selection-row">
+            <button class="n-button">Linear Regression</button>
+            <select class="x-axis"></select>
+            <select class="y-axis"></select>
+        </div>
+        <div class="selection-row">
+            <button class="n-button">Logistic Regression</button>
+            <select class="x-axis"></select>
+            <select class="y-axis"></select>
+        </div> </div>
+
+    <h1>Plot Graphs</h1>
+    <div class="buttons-column">
+        <div class="selection-row">
+            <button class="n-button">Line Plot</button>
+            <select class="x-axis"></select>
+            <select class="y-axis"></select>
+        </div>
+        <div class="selection-row">
+            <button class="n-button">Bar Plot</button>
+            <select class="x-axis"></select>
+            <select class="y-axis"></select>
+        </div>
+        <div class="selection-
+        row">
+            <button class="n-button">Histogram</button>
+            <select class="x-axis"></select>
+        </div>
+        <div class="selection-row">
+            <button class="n-button">Scatter Plot</button>
+            <select class="x-axis"></select>
+            <select class="y-axis"></select>
+        </div>
+        <div class="selection-row">
+            <button class="n-button">Box Plot</button>
+            <select class="x-axis"></select>
+            <select class="y-axis"></select>
+        </div>
+        <div class="selection-row">
+            <button class="n-button">Pair Plot</button>
+            <select class="x-axis"></select>
+            <select class="y-axis"></select>
+        </div>
+        <div class="selection-row">
+            <button class="n-button">Joint Plot</button>
+            <select class="x-axis"></select>
+            <select class="y-axis"></select>
+        </div>
+        <div class="selection-row">
+            <button class="n-button">Count Plot</button>
+            <select class="x-axis"></select>
+        </div>
+        <div class="selection-row">
+            <button class="n-button">Stem Plot</button>
+            <select class="x-axis"></select>
+            <select class="y-axis"></select>
+        </div>
+    </div>
+    <h1>Machine Models</h1>
+    <div class="buttons-column">
+        <div class="selection-row">
+            <button class="n-button">SVM (Support Vector Machine)</button>
+            <select class="x-axis"></select>
+            <select class="y-axis"></select>
+        </div>
+        <div class="selection-row">
+            <button class="n-button">KNN (K-Nearest Neighbors)</button>
+            <select class="x-axis"></select>
+            <select class="y-axis"></select>
+        </div>
+    </div>
+</body>
+</html>

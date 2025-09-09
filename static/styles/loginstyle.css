@@ -1,0 +1,45 @@
+.form-control
+{
+    border-color: rgba(77,0,128,0.8);
+    color: rgba(77,0,128,0.8);
+    font-size: 15px;
+}
+
+.buttonn{
+    background-color: rgba(77, 0, 128, 0.8);
+    margin: 20px;
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+    border: none;
+}
+
+
+.name
+{
+    color: rgba(77,0,128,0.8);
+    font-weight: bold;
+    font-family: 'PT serif',serif;
+}
+
+.pt-serif-bold-italic {
+    font-family: "PT Serif", serif;
+    font-style: italic;
+    font-weight: 100;
+    color:rgba(77, 0, 128, 0.8) ;
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+  
+
+.buttonn1
+{
+    margin: 20px;
+    color: rgba(77, 0, 128, 0.8);
+    border-width: 2px;
+    border-color: rgba(77, 0, 128, 0.8);
+    border-radius: 10px;
+    padding: 10px;
+    border: none;
+}
+

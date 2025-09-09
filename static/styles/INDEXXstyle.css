@@ -1,0 +1,226 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: white;
+}
+
+a {
+    text-decoration: none;
+    color: none;
+}
+
+.tomakecenter
+{
+    align-items: center;
+    justify-content: end;
+}
+
+.containerr {
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+    background-size: 100% 100%;
+    display: inline-block;
+    margin-right: 30px;
+}
+
+
+.header
+{
+    display: flex;
+    flex-direction: row;
+    height: 30px;
+    justify-content: end;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.buttonn1
+{
+    background-color: rgba(77, 0, 128, 0.8);
+    margin: 20px;
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+    border: none;
+}
+
+.buttonn2
+{
+    background-color: rgba(77, 0, 128, 0.8);
+    margin: 20px;
+    color: white;
+    border-radius: 10px;
+    padding: 10px;
+    border: none;
+}
+
+h1 {
+    font-size: 10rem;
+    margin-bottom: 20px;
+    color: rgba(77, 0, 128, 0.8);
+}
+
+.tagline {
+    font-size: 1em;
+    font-family: 'Roboto', sans-serif;
+    color: rgba(77, 0, 128, 0.8);
+    opacity: 0;
+    animation: slideIn 1s forwards 0.5s;
+}
+
+.image
+{
+    width: 100%;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes slideIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+.pt-serif-bold-italic {
+    font-family: "PT Serif", serif;
+    font-style: italic;
+    font-weight: 700;
+    color:rgba(77, 0, 128, 0.8) ;
+    font-size: 5rem;
+    margin-bottom: 25px;
+}
+  
+
+.width{
+    width: 100%;
+}
+
+.btnn
+{
+    background-color: rgba(77, 0, 128, 0.8);
+    color: white;
+    border-radius: 10px;
+}
+
+.pic
+{
+    flex:1;
+}
+
+
+.name
+{
+    color: rgba(77, 0, 128, 0.8);
+    font-weight: 300;
+    font-family: "PT Serif", serif;
+    font-style: italic;
+}
+
+.name1
+{
+    font-family: "PT Serif", serif;
+    color: rgb(44, 4, 66);
+}
+
+
+
+
+
+
+
+/* Fade-in effect for sections */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply fade-in on scroll */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 1s ease-in-out forwards;
+}
+
+/* Button Hover Effect */
+.buttonn1, .buttonn2 {
+    transition: all 0.3s ease-in-out;
+}
+
+.buttonn1:hover, .buttonn2:hover {
+    background-color: rgb(100, 0, 160);
+    transform: scale(1.1);
+}
+
+/* Image Zoom Effect on Hover */
+img {
+    transition: transform 0.3s ease-in-out;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+
+/* Slide-in effect from left */
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Slide-in effect from right */
+@keyframes slideInRight {
+    from {
+        transform: translateX(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Apply slide-in animations */
+.slide-in-left {
+    opacity: 0;
+    animation: slideInLeft 1s ease-in-out forwards;
+}
+
+.slide-in-right {
+    opacity: 0;
+    animation: slideInRight 1s ease-in-out forwards;
+}
+
+/* Typing Effect for Headings */
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}

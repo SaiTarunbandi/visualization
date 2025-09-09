@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Upload</title>
+
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: rgba(77,0,128,0.8);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    animation: fadeInBody 1.5s ease-in-out;
+}
+
+@keyframes fadeInBody {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.container {
+    text-align: center;
+    background: white;
+    color: rgba(77,0,128,0.8);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 1s ease-in-out;
+    transform: scale(0.9);
+    animation: scaleUp 0.8s ease-in-out forwards;
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(0.9);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    animation: slideDown 1s ease-in-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+input[type="file"] {
+    margin: 15px 0;
+    padding: 8px;
+    border: 2px solid rgba(77,0,128,0.8);
+    border-radius: 5px;
+    cursor: pointer;
+    animation: fadeIn 1s ease-in-out;
+}
+
+button {
+    background-color: rgba(77,0,128,0.8);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    animation: bounceIn 1.2s ease-in-out;
+}
+
+@keyframes bounceIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+button:hover {
+    background-color: white;
+    color: rgba(77,0,128,0.8);
+    border: 2px solid rgba(77,0,128,0.8);
+    transform: scale(1.1);
+}
+
+p {
+
+    font-size: 14px;
+    margin-top: 10px;
+    animation: fadeIn 1s ease-in-out;
+}
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Upload CSV File</h2>
+        <input type="file" id="csvFile" accept=".csv">
+        <button onclick="processCSV()">Upload</button>
+        <p id="message"></p>
+    </div>
+    
+    <script>
+        function processCSV() {
+            let fileInput = document.getElementById("csvFile");
+            if (fileInput.files.length === 0) {
+                alert("Please select a file.");
+                return;
+            }
+
+            let file = fileInput.files[0];
+            let formData = new FormData();
+            formData.append("csvFile", file);
+
+            fetch("/upload", { 
+                method: "POST", 
+                body: formData 
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert("Error: " + data.error);
+                    return;
+                }
+                localStorage.setItem("csvFilename", data.filename);
+                localStorage.setItem("csvData", JSON.stringify(data.columns));
+                
+                document.getElementById("message").textContent = "File uploaded successfully!";
+                document.getElementById("message").style.color = "green";
+                
+                window.location.href = "/selection";
+            })
+            .catch(error => console.error("Error:", error));
+        }
+    </script>
+</body>
+</html>
